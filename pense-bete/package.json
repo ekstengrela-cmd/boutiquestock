@@ -1,0 +1,15 @@
+{
+  "name": "pense-bete",
+  "productName": "Pense-bête",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pense-bête de bureau : gestion et suivi de tâches",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}

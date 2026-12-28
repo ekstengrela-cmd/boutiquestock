@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<title>Pense-bête</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-color="blanc">
+<header>
+  <h1>Pense-bête</h1>
+  <span id="count" role="status"></span>
+  <button id="pin" class="icon" aria-pressed="false" title="Garder au premier plan" aria-label="Garder au premier plan">
+    <svg viewBox="0 0 16 16"><path d="M5.5 1.5h5M6.5 1.5v5L4 9.5h8L9.500 6.500v-5M8 9.500v5"/></svg>
+  </button>
+  <button id="menu-button" class="icon" aria-expanded="false" aria-controls="menu" title="Réglages" aria-label="Réglages">
+    <svg viewBox="0 0 16 16"><path d="M2.500 4.500h11M2.500 8h11M2.500 11.500h11"/></svg>
+  </button>
+  <button id="hide" class="icon" title="Masquer (reste près de l'horloge)" aria-label="Masquer">
+    <svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+  </button>
+</header>
+
+<div id="menu" hidden>
+  <fieldset id="colors">
+    <legend>Couleur du papier</legend>
+    <label><input type="radio" name="color" value="blanc"><span>Blanc</span></label>
+    <label><input type="radio" name="color" value="jaune"><span>Jaune</span></label>
+    <label><input type="radio" name="color" value="vert"><span>Vert</span></label>
+    <label><input type="radio" name="color" value="bleu"><span>Bleu</span></label>
+    <label><input type="radio" name="color" value="rose"><span>Rose</span></label>
+  </fieldset>
+  <label class="check"><input type="checkbox" id="autostart"> Ouvrir au démarrage de Windows</label>
+</div>
+
+<form id="add">
+  <input id="new-text" type="text" maxlength="300" placeholder="Ajouter une tâche" aria-label="Nouvelle tâche" autocomplete="off">
+  <button type="submit">Ajouter</button>
+  <div class="options">
+    <input id="new-due" type="datetime-local" aria-label="Échéance (facultatif)" title="Échéance (facultatif)">
+    <label class="check"><input id="new-important" type="checkbox"> Important</label>
+  </div>
+</form>
+
+<main id="list"></main>
+
+<div id="toast" role="status" hidden><span></span><button type="button">Annuler</button></div>
+
+<script src="../tasks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
